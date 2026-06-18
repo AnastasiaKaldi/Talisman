@@ -1,0 +1,143 @@
+/* ── ChromaGrid – grayscale default, colour spotlight on hover ── */
+
+.chroma-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 0.5rem 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 540px) {
+  .chroma-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* ── Card shell ── */
+.chroma-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(239, 221, 141, 0.15);
+  transition: border-color 0.3s ease;
+  background: #180120;
+  cursor: pointer;
+
+  /* Start far off-card so no colour shows by default */
+  --mouse-x: -9999px;
+  --mouse-y: -9999px;
+  --card-image: none;
+  --card-border: rgba(239, 221, 141, 0.55);
+  --spot-r: 200px;
+}
+
+.chroma-card:hover {
+  border-color: var(--card-border);
+}
+
+/* ── Image layers ─────────────────────────────────────────────── */
+
+/*
+ * Layer A (bottom): full-colour image — NO filter.
+ *   Shows wherever the grayscale layer above is transparent.
+ */
+.chroma-img-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--card-image);
+  background-size: cover;
+  background-position: center;
+  /* intentionally no filter */
+}
+
+/*
+ * Layer B (top): same image but desaturated.
+ *   Mask makes it TRANSPARENT at the cursor → colour from layer A shows through.
+ *   Mask is OPAQUE everywhere else → grey.
+ *
+ *   Default: --mouse-x/-y are -9999px so the transparent circle is
+ *   completely off-screen → entire card is grey.
+ */
+.chroma-img-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--card-image);
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(1) brightness(0.72);
+
+  mask-image: radial-gradient(
+    circle var(--spot-r) at var(--mouse-x) var(--mouse-y),
+    transparent 0%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.18) 28%,
+    rgba(0, 0, 0, 0.58) 48%,
+    black 66%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle var(--spot-r) at var(--mouse-x) var(--mouse-y),
+    transparent 0%,
+    transparent 12%,
+    rgba(0, 0, 0, 0.18) 28%,
+    rgba(0, 0, 0, 0.58) 48%,
+    black 66%
+  );
+  pointer-events: none;
+}
+
+/* ── Frosted glass footer ── */
+.chroma-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 0.72rem 1rem 1rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.18rem;
+  column-gap: 0.75rem;
+  align-items: start;
+
+  backdrop-filter: blur(16px) saturate(160%) brightness(0.85);
+  -webkit-backdrop-filter: blur(16px) saturate(160%) brightness(0.85);
+  background: rgba(33, 1, 36, 0.35);
+  border-top: 1px solid rgba(239, 221, 141, 0.1);
+}
+
+.chroma-info .name {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #efdd8d;
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.chroma-info .handle {
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 0.7rem;
+  color: rgba(244, 253, 175, 0.6);
+  text-align: right;
+  align-self: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.chroma-info .role {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-style: italic;
+  font-size: 0.82rem;
+  color: rgba(244, 253, 175, 0.6);
+  margin: 0;
+  grid-column: 1 / -1;
+  line-height: 1.42;
+}

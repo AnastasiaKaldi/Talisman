@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  Image,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
@@ -13,66 +14,54 @@ import { Feather } from '@expo/vector-icons';
 import { Colors } from '../../constants/Colors';
 import { FontFamilies, FontSizes } from '../../constants/Fonts';
 import Ferrofluid from '../../components/effects/Ferrofluid';
+import GlassCard from '../../components/ui/GlassCard';
+import SideDrawer from '../../components/ui/SideDrawer';
+import ChromaGrid, { ChromaItem } from '../../components/ui/ChromaGrid';
 
 const CONTENT_MAX = 680;
 
-type FeatherIconName = React.ComponentProps<typeof Feather>['name'];
-
-const PRIMARY_NAV: {
-  label: string;
-  title: string;
-  desc: string;
-  route: string;
-  icon: FeatherIconName;
-  accent: string;
-}[] = [
+const COMPENDIUM_ITEMS: ChromaItem[] = [
   {
-    label: 'DUNGEON MASTER',
-    title: 'DM Hub',
-    desc: 'Notes, encounters, and campaign maps',
-    route: '/(main)/dm',
-    icon: 'layers',
-    accent: Colors.midnightViolet,
+    image: require('../../assets/images/race.jpg'),
+    title: 'Races',
+    handle: '9 Lineages',
+    subtitle: 'Elves, dwarves, halflings — your ancestry shapes your abilities, traits, and story.',
+    borderColor: Colors.darkSlateGreen,
+    gradient: `linear-gradient(145deg, #394F49, ${Colors.midnightViolet})`,
+    route: '/(main)/compendium/races',
   },
   {
-    label: 'PLAYER',
-    title: 'Characters',
-    desc: 'Build and manage your character sheets',
-    route: '/(main)/player/character',
-    icon: 'user',
-    accent: Colors.darkSlateGreen,
+    image: require('../../assets/images/classes.jpg'),
+    title: 'Classes',
+    handle: '12 Archetypes',
+    subtitle: 'Wizard, rogue, paladin — your class defines how you fight, cast, and shape the world.',
+    borderColor: '#4A3060',
+    gradient: `linear-gradient(210deg, #4A3060, ${Colors.midnightViolet})`,
+    route: '/(main)/compendium/classes',
   },
   {
-    label: 'PLAYER',
-    title: 'Dice Roller',
-    desc: 'd4 through d100 with modifiers',
-    route: '/(main)/player/dice',
-    icon: 'hexagon',
-    accent: Colors.fern,
+    image: require('../../assets/images/mechanics.jpg'),
+    title: 'Mechanics',
+    handle: 'Core Rules',
+    subtitle: 'Ability checks, combat, conditions — the fundamental systems behind every session.',
+    borderColor: Colors.fern,
+    gradient: `linear-gradient(165deg, ${Colors.fern}, ${Colors.midnightViolet})`,
+    route: '/(main)/compendium/mechanics',
   },
   {
-    label: 'REFERENCE',
-    title: 'Compendium',
-    desc: 'Races, classes, mechanics, and lore',
-    route: '/(main)/compendium',
-    icon: 'book-open',
-    accent: '#4A3060',
+    image: require('../../assets/images/Lore.jpg'),
+    title: 'Lore',
+    handle: 'The Realms',
+    subtitle: 'Planes, deities, factions — histories that make your world feel real.',
+    borderColor: Colors.lightGold,
+    gradient: `linear-gradient(195deg, ${Colors.darkSlateGreen}, ${Colors.midnightViolet})`,
+    route: '/(main)/compendium/lore',
   },
-];
-
-const COMPENDIUM_ITEMS: {
-  title: string;
-  sub: string;
-  icon: FeatherIconName;
-  route: string;
-}[] = [
-  { title: 'Races', sub: '9 lineages', icon: 'users', route: '/(main)/compendium/races' },
-  { title: 'Classes', sub: '12 archetypes', icon: 'award', route: '/(main)/compendium/classes' },
-  { title: 'Mechanics', sub: 'Core rules', icon: 'zap', route: '/(main)/compendium/mechanics' },
-  { title: 'Lore', sub: 'The Realms', icon: 'globe', route: '/(main)/compendium/lore' },
 ];
 
 export default function HomeScreen() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
   return (
     <View style={styles.container}>
       <Ferrofluid
@@ -91,36 +80,38 @@ export default function HomeScreen() {
         mouseStrength={1.5}
         mouseRadius={0.4}
         mouseDampening={0.12}
-        mixBlendMode="multiply"
+        mixBlendMode="screen"
       />
       <SafeAreaView style={styles.safe}>
+
+        {/* ── Fixed header ── */}
+        <View style={styles.header}>
+          <View style={styles.headerCenter}>
+            <Text style={styles.wordmark}>TALISMAN</Text>
+            <Text style={styles.tagline}>Your companion for every adventure</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.hamburger}
+            onPress={() => setDrawerOpen(true)}
+            activeOpacity={0.7}
+          >
+            <Image
+              source={require('../../assets/images/d20.png')}
+              style={styles.d20Logo}
+            />
+          </TouchableOpacity>
+        </View>
+
         <ScrollView
           contentContainerStyle={styles.scroll}
           showsVerticalScrollIndicator={false}
         >
           <View style={styles.inner}>
 
-            {/* ── Wordmark ── */}
-            <View style={styles.wordmarkRow}>
-              <View style={styles.wordmarkRule} />
-              <Text style={styles.wordmark}>TALISMAN</Text>
-              <View style={styles.wordmarkRule} />
-            </View>
-            <Text style={styles.tagline}>Your companion for every adventure</Text>
-
-            {/* ── Profile link ── */}
-            <TouchableOpacity
-              style={styles.profileBtn}
-              onPress={() => router.push('/(auth)/login')}
-            >
-              <Feather name="user" size={16} color={Colors.midnightViolet} />
-              <Text style={styles.profileBtnText}>Sign in</Text>
-            </TouchableOpacity>
-
             {/* ── Hero ── */}
             <View style={styles.heroBanner}>
               <LinearGradient
-                colors={[Colors.midnightViolet, '#2E0638', Colors.midnightViolet]}
+                colors={[Colors.limeCream, '#EEF8A0', Colors.limeCream]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
                 style={styles.heroGradient}
@@ -139,59 +130,16 @@ export default function HomeScreen() {
               </LinearGradient>
             </View>
 
-            {/* ── Navigate section ── */}
-            <View style={styles.sectionHeadRow}>
-              <Text style={styles.sectionHead}>NAVIGATE</Text>
-              <View style={styles.sectionHeadRule} />
-            </View>
-
-            {PRIMARY_NAV.map((item) => (
-              <TouchableOpacity
-                key={item.title}
-                style={styles.navCard}
-                onPress={() => router.push(item.route as any)}
-                activeOpacity={0.72}
-              >
-                <View style={[styles.navAccent, { backgroundColor: item.accent }]} />
-                <View style={styles.navBody}>
-                  <View style={[styles.navIconWrap, { borderColor: item.accent + '28' }]}>
-                    <Feather name={item.icon} size={18} color={item.accent} />
-                  </View>
-                  <View style={styles.navText}>
-                    <Text style={styles.navLabel}>{item.label}</Text>
-                    <Text style={styles.navTitle}>{item.title}</Text>
-                    <Text style={styles.navDesc}>{item.desc}</Text>
-                  </View>
-                  <Feather name="chevron-right" size={18} color={Colors.textMuted} />
-                </View>
-              </TouchableOpacity>
-            ))}
-
             {/* ── Compendium quick-links ── */}
-            <View style={[styles.sectionHeadRow, { marginTop: 36 }]}>
+            <View style={[styles.sectionHeadRow, { marginTop: 52 }]}>
               <Text style={styles.sectionHead}>COMPENDIUM</Text>
               <View style={styles.sectionHeadRule} />
             </View>
 
-            <View style={styles.compGrid}>
-              {COMPENDIUM_ITEMS.map((item) => (
-                <TouchableOpacity
-                  key={item.title}
-                  style={styles.compCell}
-                  onPress={() => router.push(item.route as any)}
-                  activeOpacity={0.72}
-                >
-                  <View style={styles.compIconWrap}>
-                    <Feather name={item.icon} size={16} color={Colors.fern} />
-                  </View>
-                  <Text style={styles.compTitle}>{item.title}</Text>
-                  <Text style={styles.compSub}>{item.sub}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
+            <ChromaGrid items={COMPENDIUM_ITEMS} radius={280} columns={2} rows={2} />
 
             {/* ── New to D&D ── */}
-            <View style={styles.learnCard}>
+            <GlassCard borderRadius={14} style={styles.learnCard}>
               <View style={styles.learnAccent} />
               <View style={styles.learnBody}>
                 <Text style={styles.learnLabel}>NEW TO D&D?</Text>
@@ -207,12 +155,15 @@ export default function HomeScreen() {
                   <Feather name="arrow-right" size={13} color={Colors.fern} style={{ marginLeft: 4 }} />
                 </TouchableOpacity>
               </View>
-            </View>
+            </GlassCard>
 
             <View style={{ height: 40 }} />
           </View>
         </ScrollView>
       </SafeAreaView>
+
+      {/* Side drawer — rendered last so it sits above everything */}
+      <SideDrawer visible={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </View>
   );
 }
@@ -220,7 +171,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.limeCream,
+    backgroundColor: Colors.midnightViolet,
   },
   safe: { flex: 1, zIndex: 1 },
   scroll: { flexGrow: 1 },
@@ -228,55 +179,44 @@ const styles = StyleSheet.create({
     maxWidth: CONTENT_MAX,
     width: '100%',
     alignSelf: 'center',
-    paddingHorizontal: 24,
-    paddingTop: 28,
+    paddingHorizontal: 16,
+    paddingTop: 20,
   },
 
-  // ── Wordmark ──
-  wordmarkRow: {
+  // ── Header ──
+  header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 8,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: 'rgba(239,221,141,0.12)',
+    gap: 12,
   },
-  wordmarkRule: {
+  d20Logo: {
+    width: 46,
+    height: 46,
+    tintColor: Colors.lightGold,
+    opacity: 0.88,
+  },
+  headerCenter: {
     flex: 1,
-    height: 1,
-    backgroundColor: Colors.midnightViolet,
-    opacity: 0.18,
+    alignItems: 'center',
   },
   wordmark: {
     fontFamily: FontFamilies.title,
-    fontSize: FontSizes['2xl'],
-    color: Colors.midnightViolet,
+    fontSize: 28,
+    color: Colors.lightGold,
     letterSpacing: 8,
-    paddingHorizontal: 16,
   },
   tagline: {
     fontFamily: FontFamilies.subtitleItalic,
-    fontSize: FontSizes.sm,
-    color: Colors.fern,
-    textAlign: 'center',
-    marginBottom: 16,
-  },
-
-  // ── Profile ──
-  profileBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-end',
-    gap: 5,
-    marginBottom: 20,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(33,1,36,0.14)',
-  },
-  profileBtnText: {
-    fontFamily: FontFamilies.bodySemiBold,
     fontSize: FontSizes.xs,
-    color: Colors.midnightViolet,
-    letterSpacing: 0.4,
+    color: 'rgba(244,253,175,0.55)',
+    marginTop: 2,
+  },
+  hamburger: {
+    padding: 6,
   },
 
   // ── Hero ──
@@ -304,7 +244,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderTopWidth: 1.5,
     borderLeftWidth: 1.5,
-    borderColor: 'rgba(239,221,141,0.35)',
+    borderColor: 'rgba(33,1,36,0.25)',
   },
   heroCornerTR: {
     position: 'absolute',
@@ -314,7 +254,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderTopWidth: 1.5,
     borderRightWidth: 1.5,
-    borderColor: 'rgba(239,221,141,0.35)',
+    borderColor: 'rgba(33,1,36,0.25)',
   },
   heroCornerBL: {
     position: 'absolute',
@@ -324,7 +264,7 @@ const styles = StyleSheet.create({
     height: 18,
     borderBottomWidth: 1.5,
     borderLeftWidth: 1.5,
-    borderColor: 'rgba(239,221,141,0.35)',
+    borderColor: 'rgba(33,1,36,0.25)',
   },
   heroCornerBR: {
     position: 'absolute',
@@ -334,20 +274,20 @@ const styles = StyleSheet.create({
     height: 18,
     borderBottomWidth: 1.5,
     borderRightWidth: 1.5,
-    borderColor: 'rgba(239,221,141,0.35)',
+    borderColor: 'rgba(33,1,36,0.25)',
   },
   heroEyebrow: {
     fontFamily: FontFamilies.bodySemiBold,
     fontSize: FontSizes.xs,
-    color: Colors.lightGold,
+    color: Colors.midnightViolet,
     letterSpacing: 5,
-    opacity: 0.65,
+    opacity: 0.5,
     marginBottom: 16,
   },
   heroTitle: {
     fontFamily: FontFamilies.title,
     fontSize: FontSizes['2xl'],
-    color: Colors.lightGold,
+    color: Colors.midnightViolet,
     letterSpacing: 1.5,
     textAlign: 'center',
     lineHeight: 42,
@@ -356,14 +296,14 @@ const styles = StyleSheet.create({
   heroRule: {
     width: 40,
     height: 1,
-    backgroundColor: Colors.lightGold,
-    opacity: 0.3,
+    backgroundColor: Colors.midnightViolet,
+    opacity: 0.2,
     marginBottom: 14,
   },
   heroBody: {
     fontFamily: FontFamilies.subtitleItalic,
     fontSize: FontSizes.base,
-    color: 'rgba(244,253,175,0.7)',
+    color: 'rgba(33,1,36,0.65)',
     textAlign: 'center',
     lineHeight: 24,
   },
@@ -377,7 +317,7 @@ const styles = StyleSheet.create({
   sectionHead: {
     fontFamily: FontFamilies.bodySemiBold,
     fontSize: FontSizes.xs,
-    color: Colors.midnightViolet,
+    color: Colors.lightGold,
     letterSpacing: 3,
     marginRight: 12,
     opacity: 0.55,
@@ -385,122 +325,15 @@ const styles = StyleSheet.create({
   sectionHeadRule: {
     flex: 1,
     height: 1,
-    backgroundColor: Colors.midnightViolet,
-    opacity: 0.1,
+    backgroundColor: Colors.lightGold,
+    opacity: 0.18,
   },
 
-  // ── Nav cards ──
-  navCard: {
-    flexDirection: 'row',
-    backgroundColor: '#FFFEF8',
-    borderRadius: 14,
-    marginBottom: 10,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(239,221,141,0.45)',
-    shadowColor: Colors.midnightViolet,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.07,
-    shadowRadius: 6,
-    elevation: 2,
-  },
-  navAccent: {
-    width: 3,
-  },
-  navBody: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 16,
-    paddingHorizontal: 14,
-    gap: 12,
-  },
-  navIconWrap: {
-    width: 42,
-    height: 42,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.025)',
-    flexShrink: 0,
-  },
-  navText: { flex: 1 },
-  navLabel: {
-    fontFamily: FontFamilies.bodySemiBold,
-    fontSize: 9,
-    color: Colors.textMuted,
-    letterSpacing: 1.8,
-    marginBottom: 3,
-  },
-  navTitle: {
-    fontFamily: FontFamilies.subtitle,
-    fontSize: FontSizes.md,
-    color: Colors.midnightViolet,
-    marginBottom: 2,
-  },
-  navDesc: {
-    fontFamily: FontFamilies.body,
-    fontSize: FontSizes.sm,
-    color: Colors.textMuted,
-    lineHeight: 18,
-  },
-
-  // ── Compendium grid ──
-  compGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-    marginBottom: 12,
-  },
-  compCell: {
-    width: '48%',
-    backgroundColor: '#FFFEF8',
-    borderRadius: 12,
-    padding: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(239,221,141,0.45)',
-    shadowColor: Colors.midnightViolet,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    elevation: 1,
-  },
-  compIconWrap: {
-    width: 34,
-    height: 34,
-    borderRadius: 8,
-    backgroundColor: 'rgba(101,116,58,0.1)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-  compTitle: {
-    fontFamily: FontFamilies.subtitle,
-    fontSize: FontSizes.base,
-    color: Colors.midnightViolet,
-    marginBottom: 2,
-  },
-  compSub: {
-    fontFamily: FontFamilies.body,
-    fontSize: FontSizes.xs,
-    color: Colors.textMuted,
-  },
 
   // ── Learn card ──
   learnCard: {
     flexDirection: 'row',
-    backgroundColor: '#FFFEF8',
-    borderRadius: 14,
     marginTop: 8,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(101,116,58,0.25)',
-    shadowColor: Colors.midnightViolet,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.06,
-    shadowRadius: 6,
-    elevation: 2,
   },
   learnAccent: {
     width: 3,
