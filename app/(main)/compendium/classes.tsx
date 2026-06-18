@@ -11,6 +11,7 @@ import { Colors } from '../../../constants/Colors';
 import { FontFamilies, FontSizes } from '../../../constants/Fonts';
 import { Badge } from '../../../components/ui/Badge';
 import { Divider } from '../../../components/ui/Divider';
+import GlassCard from '../../../components/ui/GlassCard';
 
 const CLASSES = [
   {
@@ -229,7 +230,7 @@ export default function ClassesScreen() {
             onPress={() => setSelected(selected === cls.id ? null : cls.id)}
             activeOpacity={0.85}
           >
-            <View style={styles.classCard}>
+            <GlassCard borderRadius={16} style={styles.classCard}>
               <View style={[styles.classAccent, { backgroundColor: cls.color }]} />
               <View style={styles.classContent}>
                 <View style={styles.classHeader}>
@@ -284,7 +285,7 @@ export default function ClassesScreen() {
                   </View>
                 )}
               </View>
-            </View>
+            </GlassCard>
           </TouchableOpacity>
         ))}
 
@@ -306,16 +307,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   classCard: {
-    backgroundColor: '#FFFEF5',
-    borderRadius: 16,
     marginBottom: 10,
     flexDirection: 'row',
-    shadowColor: Colors.midnightViolet,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 3,
-    overflow: 'hidden',
   },
   classAccent: { width: 4 },
   classContent: { flex: 1 },

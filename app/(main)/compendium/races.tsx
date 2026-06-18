@@ -11,6 +11,7 @@ import { Colors } from '../../../constants/Colors';
 import { FontFamilies, FontSizes } from '../../../constants/Fonts';
 import { Card } from '../../../components/ui/Card';
 import { Badge } from '../../../components/ui/Badge';
+import GlassCard from '../../../components/ui/GlassCard';
 import { Divider } from '../../../components/ui/Divider';
 
 const RACES = [
@@ -140,7 +141,7 @@ export default function RacesScreen() {
             onPress={() => setSelected(selected === race.id ? null : race.id)}
             activeOpacity={0.85}
           >
-            <View style={[styles.raceCard, { borderLeftColor: Colors.lightGold }]}>
+            <GlassCard borderRadius={16} style={styles.raceCard}>
               <View style={styles.raceHeader}>
                 <View style={[styles.raceIconWrap, { backgroundColor: race.color }]}>
                   <Text style={styles.raceIcon}>{race.icon}</Text>
@@ -177,7 +178,7 @@ export default function RacesScreen() {
                   <Text style={styles.raceLore}>{race.lore}</Text>
                 </View>
               )}
-            </View>
+            </GlassCard>
           </TouchableOpacity>
         ))}
 
@@ -199,17 +200,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   raceCard: {
-    backgroundColor: '#FFFEF5',
-    borderRadius: 16,
     marginBottom: 10,
-    borderLeftWidth: 3,
-    borderLeftColor: Colors.lightGold,
-    shadowColor: Colors.midnightViolet,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 3,
-    overflow: 'hidden',
   },
   raceHeader: {
     flexDirection: 'row',

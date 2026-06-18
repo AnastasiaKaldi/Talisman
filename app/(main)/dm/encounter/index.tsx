@@ -12,8 +12,8 @@ import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../../../../constants/Colors';
 import { FontFamilies, FontSizes } from '../../../../constants/Fonts';
-import { Card } from '../../../../components/ui/Card';
 import { Badge } from '../../../../components/ui/Badge';
+import GlassCard from '../../../../components/ui/GlassCard';
 
 const DEMO_ENCOUNTERS = [
   {
@@ -59,7 +59,7 @@ export default function EncounterIndex() {
       </View>
 
       {showNew && (
-        <Card variant="elevated" style={styles.newCard} padding={16}>
+        <GlassCard style={styles.newCard}>
           <Text style={styles.newCardTitle}>New Encounter</Text>
           <TextInput
             style={styles.newInput}
@@ -91,31 +91,30 @@ export default function EncounterIndex() {
               <Text style={styles.createText}>Create</Text>
             </TouchableOpacity>
           </View>
-        </Card>
+        </GlassCard>
       )}
 
       <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
         {DEMO_ENCOUNTERS.map((enc) => {
           const badge = statusBadge(enc.status);
           return (
-            <TouchableOpacity
+            <GlassCard
               key={enc.id}
               onPress={() => router.push(`/(main)/dm/encounter/${enc.id}` as any)}
               activeOpacity={0.85}
+              style={styles.encCard}
             >
-              <Card variant="elevated" style={styles.encCard} padding={16}>
-                <View style={styles.encRow}>
-                  <View style={styles.encInfo}>
-                    <Text style={styles.encName}>{enc.name}</Text>
-                    <Text style={styles.encMeta}>
-                      {enc.participants} participants
-                      {enc.round > 0 ? `  •  Round ${enc.round}` : ''}
-                    </Text>
-                  </View>
-                  <Badge label={badge.label} variant={badge.variant} />
+              <View style={styles.encRow}>
+                <View style={styles.encInfo}>
+                  <Text style={styles.encName}>{enc.name}</Text>
+                  <Text style={styles.encMeta}>
+                    {enc.participants} participants
+                    {enc.round > 0 ? `  •  Round ${enc.round}` : ''}
+                  </Text>
                 </View>
-              </Card>
-            </TouchableOpacity>
+                <Badge label={badge.label} variant={badge.variant} />
+              </View>
+            </GlassCard>
           );
         })}
         <View style={{ height: 32 }} />
@@ -150,7 +149,7 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.sm,
     color: Colors.lightGold,
   },
-  newCard: { marginHorizontal: 20, marginBottom: 16 },
+  newCard: { marginHorizontal: 20, marginBottom: 16, padding: 16 },
   newCardTitle: {
     fontFamily: FontFamilies.subtitle,
     fontSize: FontSizes.md,
@@ -187,7 +186,7 @@ const styles = StyleSheet.create({
     color: Colors.lightGold,
   },
   list: { paddingHorizontal: 20 },
-  encCard: { marginBottom: 12 },
+  encCard: { marginBottom: 12, padding: 16 },
   encRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   encInfo: { flex: 1, marginRight: 12 },
   encName: {

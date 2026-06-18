@@ -11,8 +11,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors } from '../../../../constants/Colors';
 import { FontFamilies, FontSizes } from '../../../../constants/Fonts';
-import { Card } from '../../../../components/ui/Card';
 import { Badge } from '../../../../components/ui/Badge';
+import GlassCard from '../../../../components/ui/GlassCard';
 
 const DEMO_CHARACTERS = [
   {
@@ -60,12 +60,13 @@ export default function CharacterIndex() {
           const hpColor = hpPct > 0.5 ? Colors.fern : hpPct > 0.25 ? '#B8860B' : Colors.error;
 
           return (
-            <TouchableOpacity
+            <GlassCard
               key={char.id}
               onPress={() => router.push(`/(main)/player/character/${char.id}` as any)}
               activeOpacity={0.85}
+              borderRadius={18}
+              style={styles.charCard}
             >
-              <View style={styles.charCard}>
                 <LinearGradient
                   colors={[Colors.darkSlateGreen, '#2A3B36']}
                   style={styles.charCardGradient}
@@ -98,21 +99,20 @@ export default function CharacterIndex() {
                   </View>
                   <Text style={styles.charArrow}>›</Text>
                 </LinearGradient>
-              </View>
-            </TouchableOpacity>
+            </GlassCard>
           );
         })}
 
         {/* Create new character prompt */}
-        <TouchableOpacity
+        <GlassCard
           onPress={() => router.push('/(main)/player/character/new' as any)}
           activeOpacity={0.85}
+          borderRadius={18}
+          style={styles.newCharCard}
         >
-          <View style={styles.newCharCard}>
             <Text style={styles.newCharIcon}>+</Text>
             <Text style={styles.newCharText}>Create New Character</Text>
-          </View>
-        </TouchableOpacity>
+        </GlassCard>
 
         <View style={{ height: 32 }} />
       </ScrollView>
@@ -148,14 +148,7 @@ const styles = StyleSheet.create({
   },
   list: { paddingHorizontal: 20 },
   charCard: {
-    borderRadius: 18,
-    overflow: 'hidden',
     marginBottom: 14,
-    shadowColor: Colors.midnightViolet,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 6,
   },
   charCardGradient: {
     padding: 16,
@@ -209,9 +202,6 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   newCharCard: {
-    borderRadius: 18,
-    borderWidth: 2,
-    borderColor: Colors.darkSlateGreen,
     borderStyle: 'dashed',
     padding: 24,
     alignItems: 'center',

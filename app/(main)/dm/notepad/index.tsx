@@ -12,8 +12,8 @@ import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../../../../constants/Colors';
 import { FontFamilies, FontSizes } from '../../../../constants/Fonts';
-import { Card } from '../../../../components/ui/Card';
 import { Badge } from '../../../../components/ui/Badge';
+import GlassCard from '../../../../components/ui/GlassCard';
 
 const DEMO_NOTES = [
   {
@@ -76,24 +76,23 @@ export default function DMNotesIndex() {
 
       <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
         {filtered.map((note) => (
-          <TouchableOpacity
+          <GlassCard
             key={note.id}
             onPress={() => router.push(`/(main)/dm/notepad/${note.id}` as any)}
             activeOpacity={0.85}
+            style={styles.noteCard}
           >
-            <Card variant="elevated" style={styles.noteCard} padding={16}>
-              <View style={styles.noteHeader}>
-                <Text style={styles.noteTitle} numberOfLines={1}>{note.title}</Text>
-                <Text style={styles.noteTime}>{note.updatedAt}</Text>
-              </View>
-              <Text style={styles.noteExcerpt} numberOfLines={2}>{note.excerpt}</Text>
-              <View style={styles.tagRow}>
-                {note.tags.map((tag) => (
-                  <Badge key={tag} label={tag} variant="green" style={{ marginRight: 6 }} />
-                ))}
-              </View>
-            </Card>
-          </TouchableOpacity>
+            <View style={styles.noteHeader}>
+              <Text style={styles.noteTitle} numberOfLines={1}>{note.title}</Text>
+              <Text style={styles.noteTime}>{note.updatedAt}</Text>
+            </View>
+            <Text style={styles.noteExcerpt} numberOfLines={2}>{note.excerpt}</Text>
+            <View style={styles.tagRow}>
+              {note.tags.map((tag) => (
+                <Badge key={tag} label={tag} variant="green" style={{ marginRight: 6 }} />
+              ))}
+            </View>
+          </GlassCard>
         ))}
         <View style={{ height: 32 }} />
       </ScrollView>
@@ -153,7 +152,7 @@ const styles = StyleSheet.create({
     color: Colors.midnightViolet,
   },
   list: { paddingHorizontal: 20 },
-  noteCard: { marginBottom: 12 },
+  noteCard: { marginBottom: 12, padding: 16 },
   noteHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',

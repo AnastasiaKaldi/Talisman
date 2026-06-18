@@ -50,13 +50,13 @@ export function Button({
         style={style}
       >
         <LinearGradient
-          colors={[Colors.lightGold, '#D4A843']}
+          colors={[Colors.midnightViolet, '#3A0540']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={[styles.base, sizeStyles, (disabled || loading) && styles.disabled]}
         >
           {loading ? (
-            <ActivityIndicator size="small" color={Colors.midnightViolet} />
+            <ActivityIndicator size="small" color={Colors.lightGold} />
           ) : (
             <View style={styles.row}>
               {icon && <View style={styles.iconWrapper}>{icon}</View>}
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   iconWrapper: { marginRight: 8 },
   primaryText: {
     fontFamily: FontFamilies.bodySemiBold,
-    color: Colors.midnightViolet,
+    color: Colors.lightGold,
     letterSpacing: 0.5,
   },
   text: {
