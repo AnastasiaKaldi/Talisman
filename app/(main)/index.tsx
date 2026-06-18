@@ -92,7 +92,7 @@ export default function HomeScreen() {
           </View>
           <TouchableOpacity
             style={styles.hamburger}
-            onPress={() => setDrawerOpen(true)}
+            onPress={() => setDrawerOpen(o => !o)}
             activeOpacity={0.7}
           >
             <Image
@@ -196,8 +196,6 @@ const styles = StyleSheet.create({
   d20Logo: {
     width: 46,
     height: 46,
-    tintColor: Colors.lightGold,
-    opacity: 0.88,
   },
   headerCenter: {
     flex: 1,

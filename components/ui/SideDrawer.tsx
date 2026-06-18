@@ -90,11 +90,15 @@ export default function SideDrawer({ visible, onClose }: SideDrawerProps) {
 
   return (
     <View style={StyleSheet.absoluteFillObject} pointerEvents="box-none">
-      {/* Backdrop */}
+      {/* Visual backdrop — non-interactive so it never swallows drawer taps */}
+      <Animated.View
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFillObject, styles.backdrop, { opacity: backdropOpacity }]}
+      />
+
+      {/* Tap-to-close zone — only covers the area outside the drawer */}
       <TouchableWithoutFeedback onPress={onClose}>
-        <Animated.View
-          style={[StyleSheet.absoluteFillObject, styles.backdrop, { opacity: backdropOpacity }]}
-        />
+        <View style={[StyleSheet.absoluteFillObject, { left: DRAWER_WIDTH }]} />
       </TouchableWithoutFeedback>
 
       {/* Drawer panel */}
@@ -132,7 +136,7 @@ export default function SideDrawer({ visible, onClose }: SideDrawerProps) {
               <View style={[styles.navAccent, { backgroundColor: item.accent }]} />
               <View style={[styles.navIconWrap, { borderColor: item.accent + '50' }]}>
                 {item.image ? (
-                  <Image source={item.image} style={[styles.navItemImg, { tintColor: item.accent }]} />
+                  <Image source={item.image} style={styles.navItemImg} />
                 ) : (
                   <Feather name={item.icon!} size={15} color={item.accent} />
                 )}
@@ -204,8 +208,6 @@ const styles = StyleSheet.create({
   d20: {
     width: 54,
     height: 54,
-    tintColor: Colors.lightGold,
-    opacity: 0.88,
   },
   logoText: {
     flex: 1,
